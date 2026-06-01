@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TestimoniRouteImport } from './routes/testimoni'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PaketRouteImport } from './routes/paket'
 import { Route as KontakRouteImport } from './routes/kontak'
 import { Route as KamarRouteImport } from './routes/kamar'
@@ -19,6 +20,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const TestimoniRoute = TestimoniRouteImport.update({
   id: '/testimoni',
   path: '/testimoni',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PaketRoute = PaketRouteImport.update({
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/kamar': typeof KamarRoute
   '/kontak': typeof KontakRoute
   '/paket': typeof PaketRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimoni': typeof TestimoniRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/kamar': typeof KamarRoute
   '/kontak': typeof KontakRoute
   '/paket': typeof PaketRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimoni': typeof TestimoniRoute
 }
 export interface FileRoutesById {
@@ -70,13 +78,28 @@ export interface FileRoutesById {
   '/kamar': typeof KamarRoute
   '/kontak': typeof KontakRoute
   '/paket': typeof PaketRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimoni': typeof TestimoniRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/aktivitas' | '/kamar' | '/kontak' | '/paket' | '/testimoni'
+  fullPaths:
+    | '/'
+    | '/aktivitas'
+    | '/kamar'
+    | '/kontak'
+    | '/paket'
+    | '/sitemap.xml'
+    | '/testimoni'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/aktivitas' | '/kamar' | '/kontak' | '/paket' | '/testimoni'
+  to:
+    | '/'
+    | '/aktivitas'
+    | '/kamar'
+    | '/kontak'
+    | '/paket'
+    | '/sitemap.xml'
+    | '/testimoni'
   id:
     | '__root__'
     | '/'
@@ -84,6 +107,7 @@ export interface FileRouteTypes {
     | '/kamar'
     | '/kontak'
     | '/paket'
+    | '/sitemap.xml'
     | '/testimoni'
   fileRoutesById: FileRoutesById
 }
@@ -93,6 +117,7 @@ export interface RootRouteChildren {
   KamarRoute: typeof KamarRoute
   KontakRoute: typeof KontakRoute
   PaketRoute: typeof PaketRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TestimoniRoute: typeof TestimoniRoute
 }
 
@@ -103,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/testimoni'
       fullPath: '/testimoni'
       preLoaderRoute: typeof TestimoniRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/paket': {
@@ -149,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   KamarRoute: KamarRoute,
   KontakRoute: KontakRoute,
   PaketRoute: PaketRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TestimoniRoute: TestimoniRoute,
 }
 export const routeTree = rootRouteImport
