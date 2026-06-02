@@ -84,6 +84,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Santai Resort" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: "Santai Resort — Resort Keluarga Ramah Anak di Singkawang" },
+      { name: "twitter:title", content: "Santai Resort — Resort Keluarga Ramah Anak di Singkawang" },
+      { property: "og:description", content: "Resort keluarga dengan kolam renang, taman bermain, waterboom, dan paket liburan seru. Suasana santai dan ramah untuk keluarga." },
+      { name: "twitter:description", content: "Resort keluarga dengan kolam renang, taman bermain, waterboom, dan paket liburan seru. Suasana santai dan ramah untuk keluarga." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/90ed12d6-54a8-44bb-8577-a209339331fc/id-preview-17689299--aa0c937b-4616-488a-b908-7ab1b0ca1819.lovable.app-1780330210636.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/90ed12d6-54a8-44bb-8577-a209339331fc/id-preview-17689299--aa0c937b-4616-488a-b908-7ab1b0ca1819.lovable.app-1780330210636.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
